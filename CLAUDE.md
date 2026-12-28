@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**The Ranch House Bragadiru** — direct booking website for a vacation rental property.
+**Cazare Bragadiru** (formerly "The Ranch House"; do not use the old name) — direct booking website for a vacation rental property.
 - Domain: `cazarebragadiru.ro` (GitHub Pages, CNAME configured)
 - Direct bookings only: no longer listed on Airbnb or Booking.com
 - Phone & WhatsApp: `+40726420648`
