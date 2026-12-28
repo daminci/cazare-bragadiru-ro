@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **The Ranch House Bragadiru** — direct booking website for a vacation rental property.
 - Domain: `cazarebragadiru.ro` (GitHub Pages, CNAME configured)
-- Listed on Booking.com (score 9.5) and Airbnb (score 5/5)
+- Direct bookings only: no longer listed on Airbnb or Booking.com
 - Phone & WhatsApp: `+40726420648`
 - Address: Strada Iederei nr 65, Bragadiru, Ilfov, 077025
 
@@ -39,21 +39,20 @@ When `.webp` files are added, the gallery `<picture>` elements will automaticall
 
 1. Topbar — phone + WhatsApp links
 2. Sticky nav — brand + links + "Rezervă acum" CTA
-3. Hero — CSS background with dark overlay, ratings badges, CTA buttons
+3. Hero — CSS background with dark overlay, CTA buttons
 4. Quick facts bar — bedrooms, baths, capacity, garden, parking, location
 5. `#galerie` — 9-photo grid + lightbox (all 18 photos accessible via lightbox)
 6. `#facilitati` — 9 amenity cards
 7. `#tarife` — weekday (342 lei) / weekend (420 lei) pricing cards
 8. `#locatie` — location points list + Google Maps iframe embed
 9. `#faq` — 9 FAQ items, JS accordion
-10. `#contact` — phone + WhatsApp cards, contact details, platform badges
+10. `#contact` — phone + WhatsApp cards, contact details
 11. Footer
 
 ## Key Implementation Details
 
 - **Gallery**: first 9 photos shown in grid (first item spans 2×2); all 18 accessible in lightbox. Data lives in the `PHOTOS` array in the `<script>` block — add/remove photos there.
 - **FAQ**: data lives in the `FAQS` array — add/remove questions there.
-- **Platform links** (Booking.com + Airbnb) in the contact section use search URLs as placeholders — replace with exact listing URLs when available.
 - **No contact form** — phone/WhatsApp only. A form (FormSpree) is planned for a future phase.
 - **Fonts**: Playfair Display (Google Fonts) for headings; `system-ui` for body.
 - **Colour palette**: warm browns (`#5C3D1E`, `#3E2810`), cream (`#F5ECD7`), sage (`#4A6741`), aged gold (`#8B6914`).
@@ -62,3 +61,11 @@ When `.webp` files are added, the gallery `<picture>` elements will automaticall
 ## Development
 
 No build step — open `index.html` directly in a browser. Deploy by pushing to `main`.
+
+## Availability Calendar
+
+- `#disponibilitate` (between `#tarife` and `#locatie`) reads `availability.json`; if it is missing or over 36 hours old, the page shows a "contact us" message instead of dates.
+- `.github/workflows/sync-availability.yml` runs `.github/scripts/sync-availability.mjs` twice an hour and commits `availability.json`. Never edit that file by hand. Pull before pushing.
+- Source: a Google Calendar used only for bookings. Its "secret address in iCal format" is the repository secret `BOOKINGS_ICAL_URL`: never commit it.
+- Every event blocks dates. All-day events cover nights, so they end on the last night, not the check-out day. Repeating events are not supported.
+- Prices are repeated in the calendar's `PRICE` constant, `#tarife`, `FAQS` and the JSON-LD.
