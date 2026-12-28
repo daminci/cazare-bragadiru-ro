@@ -69,3 +69,4 @@ No build step — open `index.html` directly in a browser. Deploy by pushing to 
 - Source: a Google Calendar used only for bookings. Its "secret address in iCal format" is the repository secret `BOOKINGS_ICAL_URL`: never commit it.
 - Every event blocks dates. All-day events cover nights, so they end on the last night, not the check-out day. Repeating events are not supported.
 - Prices are repeated in the calendar's `PRICE` constant, `#tarife`, `FAQS` and the JSON-LD.
+- 342 / 420 lei are minimum prices ("de la"); the final price depends on occupancy. Occupancy rules are still to be added.

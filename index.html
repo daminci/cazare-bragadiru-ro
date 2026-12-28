@@ -604,6 +604,11 @@
       line-height: 1;
     }
 
+    .price-from {
+      font-size: 15px;
+      color: var(--muted);
+    }
+
     .price-currency {
       font-size: 18px;
       font-weight: 700;
@@ -1141,7 +1146,7 @@
       "https://cazarebragadiru.ro/images/exterior-1.jpg",
       "https://cazarebragadiru.ro/images/garden-1.jpg"
     ],
-    "priceRange": "342–420 RON/noapte",
+    "priceRange": "de la 342 RON/noapte",
     "description": "Casă de vacanță cu 2 dormitoare, 2 băi, grădină privată, BBQ, parcare acoperită și până la 6 locuri de cazare în Bragadiru, Ilfov.",
     "numberOfRooms": 2,
     "amenityFeature": [
@@ -1188,7 +1193,7 @@
       {
         "@type": "Question",
         "name": "Care sunt tarifele?",
-        "acceptedAnswer": {"@type": "Answer", "text": "Tariful este 342 lei/noapte de luni până joi. Vineri și sâmbătă tariful este 420 lei/noapte. Duminica are tariful de zi lucrătoare. Nu există sejur minim."}
+        "acceptedAnswer": {"@type": "Answer", "text": "Tarifele pornesc de la 342 lei/noapte de duminică până joi și de la 420 lei/noapte vineri și sâmbătă. Prețul final depinde de numărul de oaspeți. Nu există sejur minim."}
       },
       {
         "@type": "Question",
@@ -1433,8 +1438,9 @@
 
         <div class="pricing-wrap">
           <div class="price-card">
-            <div class="price-period">Luni — Joi</div>
+            <div class="price-period">Duminică — Joi</div>
             <div>
+              <span class="price-from">de la</span>
               <span class="price-currency">lei</span>
               <span class="price-amount">342</span>
             </div>
@@ -1443,6 +1449,7 @@
           <div class="price-card featured">
             <div class="price-period">Vineri — Sâmbătă</div>
             <div>
+              <span class="price-from">de la</span>
               <span class="price-currency">lei</span>
               <span class="price-amount">420</span>
             </div>
@@ -1451,8 +1458,8 @@
         </div>
 
         <div class="price-note">
-          Nu există un sejur minim. Duminica are tariful de zi lucrătoare (342 lei).
-          Contactează-ne pentru a confirma disponibilitatea și tariful exact pentru perioada dorită.
+          Acestea sunt tarife minime. Prețul final depinde de numărul de oaspeți. Nu există un sejur minim.
+          Contactează-ne pentru tariful exact pentru perioada dorită.
         </div>
       </div>
     </section>
@@ -1729,7 +1736,7 @@
       },
       {
         q: 'Care sunt tarifele?',
-        a: 'Tariful este 342 lei/noapte de luni până joi. Vineri și sâmbătă tariful este 420 lei/noapte. Duminica are tariful de zi lucrătoare. Nu există sejur minim.'
+        a: 'Tarifele pornesc de la 342 lei/noapte de duminică până joi și de la 420 lei/noapte vineri și sâmbătă. Prețul final depinde de numărul de oaspeți. Nu există sejur minim.'
       },
       {
         q: 'Care este ora de check-in și check-out?',
@@ -1786,6 +1793,7 @@
        Keep PRICE in sync with the #tarife section.
     ════════════════════════════════════════ */
     (function () {
+      // Minimum prices: the real price depends on the number of guests.
       const PRICE = { weekday: 342, weekend: 420 }; // weekend = Friday and Saturday nights
       const MONTHS_AHEAD = 12;
       const STALE_HOURS = 36;
@@ -1856,9 +1864,9 @@
           }
           const count = nights === 1 ? '1 noapte' : nights + (nights % 100 === 0 || nights % 100 >= 20 ? ' de nopți' : ' nopți');
           const price = total.toLocaleString('ro-RO') + ' lei';
-          text = long(start) + ' – ' + long(end) + ': ' + count + ', aproximativ ' + price + '. Confirmăm perioada și prețul la rezervare.';
+          text = long(start) + ' – ' + long(end) + ': ' + count + ', de la ' + price + '. Prețul final depinde de numărul de oaspeți.';
           message = 'Bună ziua! Aș dori să rezerv casa din Bragadiru: check-in ' + long(start) +
-            ', check-out ' + long(end) + ' (' + count + ', aproximativ ' + price + '). Este disponibilă perioada?';
+            ', check-out ' + long(end) + ' (' + count + ', preț de la ' + price + '). Număr de oaspeți: … Este disponibilă perioada și care este prețul final?';
         }
         $('calSummary').textContent = text;
         $('calWa').textContent = end ? '💬 Trimite perioada pe WhatsApp' : '💬 Întreabă pe WhatsApp';
