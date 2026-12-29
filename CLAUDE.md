@@ -69,4 +69,5 @@ No build step — open `index.html` directly in a browser. Deploy by pushing to 
 - Source: a Google Calendar used only for bookings. Its "secret address in iCal format" is the repository secret `BOOKINGS_ICAL_URL`: never commit it.
 - Every event blocks dates. All-day events cover nights, so they end on the last night, not the check-out day. Repeating events are not supported.
 - Prices are repeated in the calendar's `PRICE` constant, `#tarife`, `FAQS` and the JSON-LD.
-- 342 / 420 lei are minimum prices ("de la"); the final price depends on occupancy. Occupancy rules are still to be added.
+- 342 / 420 lei is the nightly price for 2 guests. 1 guest: -5%; 3/4/5/6 guests: +15/30/45/60% (`GUEST_PERCENT`), rounded to whole lei per night. Standard rate only, no non-refundable rate.
+- Babies aged 0–2 are free and not counted as guests; children over 2 count as adults. Same prices on holidays.
