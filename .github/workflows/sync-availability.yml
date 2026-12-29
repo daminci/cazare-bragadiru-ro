@@ -18,6 +18,10 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Use the latest commit, not the one from when this run was queued,
+          # so runs started close together do not conflict.
+          ref: ${{ github.ref_name }}
       - name: Read calendar
         env:
           BOOKINGS_ICAL_URL: ${{ secrets.BOOKINGS_ICAL_URL }}
